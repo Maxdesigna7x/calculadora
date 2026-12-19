@@ -33,6 +33,7 @@ fn main() {
         unsafe { std::env::set_var("GSK_RENDERER", "cairo") };
     }
     glib::set_prgname(Some("veloz"));
+    glib::set_application_name("Calculadora");
     gtk::init().expect("Se necesita una sesión gráfica");
     let css = gtk::CssProvider::new();
     css.load_from_data(include_str!("style.css"));
@@ -43,7 +44,7 @@ fn main() {
     );
     let app = glib::MainLoop::new(None, false);
     let win = gtk::Window::builder()
-        .title("Veloz")
+        .title("Calculadora")
         .resizable(false)
         .build();
     let bar = gtk::Box::new(Horizontal, 4);

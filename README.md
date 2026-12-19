@@ -1,8 +1,8 @@
-# Veloz
+# Calculadora
 
 Calculadora básica para Linux hecha en Rust y GTK4. La ventana tiene un teclado circular de cuatro columnas y muestra el resultado mientras escribes. Al cerrar termina el proceso y se borran las últimas diez operaciones del historial.
 
-![Veloz calculando 200 dividido entre 1000](captura.png)
+![Calculadora mostrando 200 dividido entre 1000](captura.png)
 
 ## Uso
 
@@ -22,7 +22,7 @@ cargo test --release --locked
 ./install.sh
 ```
 
-Busca **Veloz** en el menú de aplicaciones. El instalador coloca el ejecutable en `~/.local/bin` y registra un lanzador y un icono en el directorio de datos del usuario. Puedes ejecutar `cargo run --release --locked` sin instalar.
+Busca **Calculadora** en el menú de aplicaciones. El instalador coloca el ejecutable en `~/.local/bin` y registra un lanzador y un icono en el directorio de datos del usuario. Puedes ejecutar `cargo run --release --locked` sin instalar.
 
 ## Medir la apertura
 
@@ -30,11 +30,11 @@ Busca **Veloz** en el menú de aplicaciones. El instalador coloca el ejecutable 
 target/release/veloz --bench
 ```
 
-Esta opción abre la ventana, imprime el tiempo desde el inicio de la función principal hasta la señal de GTK al terminar el primer cuadro y sale. Excluye la carga inicial del ejecutable y el tiempo posterior de presentación del compositor. Veloz usa Cairo por defecto para reducir el tiempo de inicio. Puedes probar otro renderizador con `GSK_RENDERER=gl target/release/veloz --bench`.
+Esta opción abre la ventana, imprime el tiempo desde el inicio de la función principal hasta la señal de GTK al terminar el primer cuadro y sale. Excluye la carga inicial del ejecutable y el tiempo posterior de presentación del compositor. La aplicación usa Cairo por defecto para reducir el tiempo de inicio. Puedes probar otro renderizador con `GSK_RENDERER=gl target/release/veloz --bench`.
 
 ## Desinstalar
 
 ```sh
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
-rm -f "$HOME/.local/bin/veloz" "$data/applications/veloz.desktop" "$data/icons/hicolor/scalable/apps/veloz.svg"
+rm -f "$HOME/.local/bin/veloz" "$data/applications/veloz.desktop" "$data/icons/hicolor/512x512/apps/veloz.png"
 ```
