@@ -1,0 +1,8 @@
+[package]
+name = "veloz"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gtk4 = { version = "0.10", default-features = false }
+rust_decimal = { version = "1", default-features = false }
