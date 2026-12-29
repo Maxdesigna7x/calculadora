@@ -1,0 +1,13 @@
+[package]
+name = "calc-wayland"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+ab_glyph = "0.2.33"
+kbvm = { version = "0.2", default-features = false }
+libc = "0.2"
+memmap2 = "0.9"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }

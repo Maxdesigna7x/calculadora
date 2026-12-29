@@ -1,8 +1,16 @@
 [package]
 name = "veloz"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
+license = "GPL-3.0-or-later"
 
 [dependencies]
-gtk4 = { version = "0.10", default-features = false }
+calc-wayland = { path = "engine" }
+libc = "0.2"
 rust_decimal = { version = "1", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true

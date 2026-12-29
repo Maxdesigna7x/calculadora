@@ -1,6 +1,6 @@
 # Calculadora
 
-Calculadora básica para Linux hecha en Rust y GTK4. La ventana tiene un teclado circular de cuatro columnas y muestra el resultado mientras escribes. Al cerrar termina el proceso y se borran las últimas diez operaciones del historial.
+Calculadora básica para Linux hecha en Rust puro con motor gráfico propio sobre Wayland (`calc-wayland`), sin dependencias de GTK4, Cairo, Pango ni GLib. La ventana tiene un teclado circular de cuatro columnas, esquinas redondeadas de 37 px con contorno exterior sutil y muestra el resultado mientras escribes. Al cerrar termina el proceso y se borran las últimas diez operaciones del historial.
 
 ![Calculadora mostrando 200 dividido entre 1000](captura.png)
 
@@ -15,7 +15,7 @@ Se usa aritmética decimal de precisión limitada mediante `rust_decimal`. Las d
 
 ## Compilar e instalar
 
-Necesitas Rust estable reciente, Cargo, pkg-config y las bibliotecas de desarrollo de GTK4. En Arch Linux los paquetes del sistema son `base-devel`, `pkgconf` y `gtk4`, además de Rust.
+Solo necesitas Rust estable reciente y Cargo (sin dependencias de GTK4).
 
 ```sh
 cargo test --release --locked
@@ -30,7 +30,7 @@ Busca **Calculadora** en el menú de aplicaciones. El instalador coloca el ejecu
 target/release/veloz --bench
 ```
 
-Esta opción abre la ventana, imprime el tiempo desde el inicio de la función principal hasta la señal de GTK al terminar el primer cuadro y sale. Excluye la carga inicial del ejecutable y el tiempo posterior de presentación del compositor. La aplicación usa Cairo por defecto para reducir el tiempo de inicio. Puedes probar otro renderizador con `GSK_RENDERER=gl target/release/veloz --bench`.
+Esta opción abre la ventana, imprime el tiempo desde el inicio de la función principal hasta el primer cuadro enviado a Wayland y sale.
 
 ## Desinstalar
 
