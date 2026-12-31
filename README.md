@@ -2,7 +2,7 @@
 
 Calculadora básica para Linux hecha en Rust puro con motor gráfico propio sobre Wayland (`calc-wayland`), sin dependencias de GTK4, Cairo, Pango ni GLib. La ventana tiene un teclado circular de cuatro columnas, esquinas redondeadas de 37 px con contorno exterior sutil y muestra el resultado mientras escribes. Al cerrar termina el proceso y se borran las últimas diez operaciones del historial.
 
-![Calculadora mostrando 200 dividido entre 1000](captura.png)
+![La calculadora muestra 170 al descontar el 15 % de 200](captura.png)
 
 ## Uso
 
